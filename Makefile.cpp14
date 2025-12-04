@@ -1,0 +1,198 @@
+# Makefile.cpp14 - C++14 特性示例的编译规则
+# C++17 学习之旅 - 第三章：C++14 改进与完善
+
+# ========== 3.1 泛型 Lambda ==========
+
+cpp14_lambda_1: examples/cpp14/lambda_1.cpp
+	@echo "=== 编译 cpp14_lambda_1: 泛型 Lambda (auto 参数) ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_lambda_2: examples/cpp14/lambda_2.cpp
+	@echo "=== 编译 cpp14_lambda_2: 泛型 Lambda (模板对比) ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_lambda_3: examples/cpp14/lambda_3.cpp
+	@echo "=== 编译 cpp14_lambda_3: 广义捕获 (初始化捕获) ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_lambda_4: examples/cpp14/lambda_4.cpp
+	@echo "=== 编译 cpp14_lambda_4: 完美转发 Lambda ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 3.2 返回类型推导 ==========
+
+cpp14_return_1: examples/cpp14/return_1.cpp
+	@echo "=== 编译 cpp14_return_1: auto 返回类型推导 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_return_2: examples/cpp14/return_2.cpp
+	@echo "=== 编译 cpp14_return_2: decltype(auto) 保持引用 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_return_3: examples/cpp14/return_3.cpp
+	@echo "=== 编译 cpp14_return_3: 多返回语句推导 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_return_4: examples/cpp14/return_4.cpp
+	@echo "=== 编译 cpp14_return_4: 递归函数返回类型 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 3.3 constexpr 函数放松 ==========
+
+cpp14_constexpr_1: examples/cpp14/constexpr_1.cpp
+	@echo "=== 编译 cpp14_constexpr_1: 局部变量和循环 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_constexpr_2: examples/cpp14/constexpr_2.cpp
+	@echo "=== 编译 cpp14_constexpr_2: constexpr 成员函数 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_constexpr_3: examples/cpp14/constexpr_3.cpp
+	@echo "=== 编译 cpp14_constexpr_3: 编译期算法实现 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_constexpr_4: examples/cpp14/constexpr_4.cpp
+	@echo "=== 编译 cpp14_constexpr_4: constexpr vs 模板元编程 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 3.4 变量模板 ==========
+
+cpp14_var_template_1: examples/cpp14/var_template_1.cpp
+	@echo "=== 编译 cpp14_var_template_1: 变量模板基础 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_var_template_2: examples/cpp14/var_template_2.cpp
+	@echo "=== 编译 cpp14_var_template_2: 类型特征简化 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_var_template_3: examples/cpp14/var_template_3.cpp
+	@echo "=== 编译 cpp14_var_template_3: 数学常量模板 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 3.5 [[deprecated]] 属性 ==========
+
+cpp14_deprecated_1: examples/cpp14/deprecated_1.cpp
+	@echo "=== 编译 cpp14_deprecated_1: 废弃函数和类 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_deprecated_2: examples/cpp14/deprecated_2.cpp
+	@echo "=== 编译 cpp14_deprecated_2: 自定义废弃消息 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 3.6 二进制字面量和数字分隔符 ==========
+
+cpp14_literals_1: examples/cpp14/literals_1.cpp
+	@echo "=== 编译 cpp14_literals_1: 二进制字面量 0b ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_literals_2: examples/cpp14/literals_2.cpp
+	@echo "=== 编译 cpp14_literals_2: 数字分隔符 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_literals_3: examples/cpp14/literals_3.cpp
+	@echo "=== 编译 cpp14_literals_3: 实用案例 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 3.7 标准库改进 ==========
+
+cpp14_std_1: examples/cpp14/std_1.cpp
+	@echo "=== 编译 cpp14_std_1: make_unique 工厂函数 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_std_2: examples/cpp14/std_2.cpp
+	@echo "=== 编译 cpp14_std_2: shared_timed_mutex ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@ -pthread
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_std_3: examples/cpp14/std_3.cpp
+	@echo "=== 编译 cpp14_std_3: exchange 工具函数 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp14_std_4: examples/cpp14/std_4.cpp
+	@echo "=== 编译 cpp14_std_4: 用户自定义字面量 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@ -pthread
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 章节目标 ==========
+
+CPP14_TARGETS := cpp14_lambda_1 cpp14_lambda_2 cpp14_lambda_3 cpp14_lambda_4 \
+                 cpp14_return_1 cpp14_return_2 cpp14_return_3 cpp14_return_4 \
+                 cpp14_constexpr_1 cpp14_constexpr_2 cpp14_constexpr_3 cpp14_constexpr_4 \
+                 cpp14_var_template_1 cpp14_var_template_2 cpp14_var_template_3 \
+                 cpp14_deprecated_1 cpp14_deprecated_2 \
+                 cpp14_literals_1 cpp14_literals_2 cpp14_literals_3 \
+                 cpp14_std_1 cpp14_std_2 cpp14_std_3 cpp14_std_4
+
+cpp14_all_build: $(CPP14_TARGETS)
+
+cpp14_help:
+	@echo "=========================================="
+	@echo "  第三章：C++14 - 改进与完善"
+	@echo "=========================================="
+	@echo ""
+	@echo "3.1 泛型 Lambda:"
+	@echo "    make cpp14_lambda_1         - auto 参数基础 ⭐⭐⭐"
+	@echo "    make cpp14_lambda_2         - 泛型 Lambda 与模板"
+	@echo "    make cpp14_lambda_3         - 广义捕获（初始化捕获）⭐⭐"
+	@echo "    make cpp14_lambda_4         - 完美转发 Lambda"
+	@echo ""
+	@echo "3.2 返回类型推导:"
+	@echo "    make cpp14_return_1         - auto 返回类型推导 ⭐⭐⭐"
+	@echo "    make cpp14_return_2         - decltype(auto) 保持引用 ⭐⭐"
+	@echo "    make cpp14_return_3         - 多返回语句推导"
+	@echo "    make cpp14_return_4         - 递归函数返回类型"
+	@echo ""
+	@echo "3.3 constexpr 函数放松:"
+	@echo "    make cpp14_constexpr_1      - 局部变量和循环 ⭐⭐⭐"
+	@echo "    make cpp14_constexpr_2      - constexpr 成员函数"
+	@echo "    make cpp14_constexpr_3      - 编译期算法实现 ⭐⭐"
+	@echo "    make cpp14_constexpr_4      - constexpr vs 模板元编程"
+	@echo ""
+	@echo "3.4 变量模板:"
+	@echo "    make cpp14_var_template_1   - 变量模板基础 ⭐⭐"
+	@echo "    make cpp14_var_template_2   - 类型特征简化"
+	@echo "    make cpp14_var_template_3   - 数学常量模板"
+	@echo ""
+	@echo "3.5 [[deprecated]] 属性:"
+	@echo "    make cpp14_deprecated_1     - 废弃函数和类 ⭐"
+	@echo "    make cpp14_deprecated_2     - 自定义废弃消息"
+	@echo ""
+	@echo "3.6 二进制字面量和数字分隔符:"
+	@echo "    make cpp14_literals_1       - 二进制字面量 0b ⭐⭐"
+	@echo "    make cpp14_literals_2       - 数字分隔符 ' ⭐⭐"
+	@echo "    make cpp14_literals_3       - 实用案例（位掩码等）⭐"
+	@echo ""
+	@echo "3.7 标准库改进:"
+	@echo "    make cpp14_std_1            - make_unique 工厂函数 ⭐⭐⭐"
+	@echo "    make cpp14_std_2            - shared_timed_mutex ⭐⭐"
+	@echo "    make cpp14_std_3            - exchange 工具函数 ⭐⭐"
+	@echo "    make cpp14_std_4            - 用户自定义字面量 ⭐"
+	@echo ""
+	@echo "共 24 个示例"
+	@echo ""
+	@echo "说明: C++14 主要是对 C++11 的完善，增加了实用特性"
+	@echo ""
+
+.PHONY: cpp14_all_build cpp14_help $(CPP14_TARGETS)

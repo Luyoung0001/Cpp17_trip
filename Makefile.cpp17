@@ -1,0 +1,61 @@
+# Makefile.cpp17 - C++17 特性示例的编译规则
+# C++17 学习之旅 - 第四章：C++17 现代 C++ 的成熟
+
+# ========== 4.1 结构化绑定 ⭐ ==========
+
+cpp17_binding_1: examples/cpp17/binding_1.cpp
+	@echo "=== 编译 cpp17_binding_1: 结构化绑定 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 4.2 if/switch 初始化语句 ==========
+
+cpp17_if_init_1: examples/cpp17/if_init_1.cpp
+	@echo "=== 编译 cpp17_if_init_1: if 初始化语句 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 4.5 std::optional ⭐ ==========
+
+cpp17_optional_1: examples/cpp17/optional_1.cpp
+	@echo "=== 编译 cpp17_optional_1: std::optional ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 4.6 std::variant ⭐ ==========
+
+cpp17_variant_1: examples/cpp17/variant_1.cpp
+	@echo "=== 编译 cpp17_variant_1: std::variant ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 章节目标 ==========
+
+CPP17_TARGETS := cpp17_binding_1 cpp17_if_init_1 \
+                 cpp17_optional_1 cpp17_variant_1
+
+cpp17_all_build: $(CPP17_TARGETS)
+
+cpp17_help:
+	@echo "=========================================="
+	@echo "  第四章：C++17 - 现代 C++ 的成熟"
+	@echo "=========================================="
+	@echo ""
+	@echo "4.1 结构化绑定 ⭐⭐⭐⭐⭐ (最实用):"
+	@echo "    make cpp17_binding_1        - 结构化绑定基础"
+	@echo ""
+	@echo "4.2 if/switch 初始化语句:"
+	@echo "    make cpp17_if_init_1        - if 初始化语句 ⭐⭐⭐"
+	@echo ""
+	@echo "4.5 std::optional ⭐⭐⭐⭐⭐:"
+	@echo "    make cpp17_optional_1       - std::optional 基础"
+	@echo ""
+	@echo "4.6 std::variant ⭐⭐⭐⭐:"
+	@echo "    make cpp17_variant_1        - std::variant 基础"
+	@echo ""
+	@echo "共 4 个核心示例"
+	@echo ""
+	@echo "说明: C++17 引入了很多实用特性"
+	@echo ""
+
+.PHONY: cpp17_all_build cpp17_help $(CPP17_TARGETS)

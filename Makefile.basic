@@ -1,0 +1,161 @@
+# Makefile.basic - 基础篇示例的编译规则
+# C++17 学习之旅 - 第一章：继承与多态
+
+# ========== 1.1 基本继承 ==========
+
+basic_inheritance_1: examples/basic/inheritance_1.cpp
+	@echo "=== 编译 basic_inheritance_1: 公有继承基础 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_inheritance_2: examples/basic/inheritance_2.cpp
+	@echo "=== 编译 basic_inheritance_2: 保护继承和私有继承 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_inheritance_3: examples/basic/inheritance_3.cpp
+	@echo "=== 编译 basic_inheritance_3: 构造函数和析构函数的调用顺序 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 1.2 虚函数与动态绑定 ==========
+
+basic_virtual_1: examples/basic/virtual_1.cpp
+	@echo "=== 编译 basic_virtual_1: 虚函数基础 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_virtual_2: examples/basic/virtual_2.cpp
+	@echo "=== 编译 basic_virtual_2: 虚函数表和动态绑定 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_virtual_3: examples/basic/virtual_3.cpp
+	@echo "=== 编译 basic_virtual_3: 虚析构函数的重要性 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_virtual_4: examples/basic/virtual_4.cpp
+	@echo "=== 编译 basic_virtual_4: 协变返回类型 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 1.3 纯虚函数与抽象类 ==========
+
+basic_abstract_1: examples/basic/abstract_1.cpp
+	@echo "=== 编译 basic_abstract_1: 纯虚函数和抽象类 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_abstract_2: examples/basic/abstract_2.cpp
+	@echo "=== 编译 basic_abstract_2: 接口类设计模式 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_abstract_3: examples/basic/abstract_3.cpp
+	@echo "=== 编译 basic_abstract_3: 模板方法模式 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 1.4 多重继承 ==========
+
+basic_multi_1: examples/basic/multi_1.cpp
+	@echo "=== 编译 basic_multi_1: 基本多重继承 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_multi_2: examples/basic/multi_2.cpp
+	@echo "=== 编译 basic_multi_2: 菱形继承问题 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_multi_3: examples/basic/multi_3.cpp
+	@echo "=== 编译 basic_multi_3: 虚继承解决方案 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_multi_4: examples/basic/multi_4.cpp
+	@echo "=== 编译 basic_multi_4: 混入（Mixin）模式 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 1.5 运算符重载与特殊成员函数 ==========
+
+basic_operator_1: examples/basic/operator_1.cpp
+	@echo "=== 编译 basic_operator_1: 算术运算符重载 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_operator_2: examples/basic/operator_2.cpp
+	@echo "=== 编译 basic_operator_2: 流运算符重载 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_operator_3: examples/basic/operator_3.cpp
+	@echo "=== 编译 basic_operator_3: 下标和函数调用运算符 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_special_1: examples/basic/special_1.cpp
+	@echo "=== 编译 basic_special_1: 拷贝构造和拷贝赋值 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+basic_special_2: examples/basic/special_2.cpp
+	@echo "=== 编译 basic_special_2: 三法则和五法则 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 章节目标 ==========
+
+# 所有基础篇示例列表
+BASIC_TARGETS := basic_inheritance_1 basic_inheritance_2 basic_inheritance_3 \
+                 basic_virtual_1 basic_virtual_2 basic_virtual_3 basic_virtual_4 \
+                 basic_abstract_1 basic_abstract_2 basic_abstract_3 \
+                 basic_multi_1 basic_multi_2 basic_multi_3 basic_multi_4 \
+                 basic_operator_1 basic_operator_2 basic_operator_3 \
+                 basic_special_1 basic_special_2
+
+# 编译所有基础篇（不运行）
+basic_all_build: $(BASIC_TARGETS)
+
+
+# 显示基础篇帮助
+basic_help:
+	@echo "=========================================="
+	@echo "  第一章：基础篇 - 继承与多态"
+	@echo "=========================================="
+	@echo ""
+	@echo "1.1 基本继承:"
+	@echo "    make basic_inheritance_1  - 公有继承基础"
+	@echo "    make basic_inheritance_2  - 保护继承和私有继承"
+	@echo "    make basic_inheritance_3  - 构造函数和析构函数的调用顺序"
+	@echo ""
+	@echo "1.2 虚函数与动态绑定:"
+	@echo "    make basic_virtual_1      - 虚函数基础"
+	@echo "    make basic_virtual_2      - 虚函数表和动态绑定"
+	@echo "    make basic_virtual_3      - 虚析构函数的重要性"
+	@echo "    make basic_virtual_4      - 协变返回类型"
+	@echo ""
+	@echo "1.3 纯虚函数与抽象类:"
+	@echo "    make basic_abstract_1     - 纯虚函数和抽象类"
+	@echo "    make basic_abstract_2     - 接口类设计模式"
+	@echo "    make basic_abstract_3     - 模板方法模式"
+	@echo ""
+	@echo "1.4 多重继承:"
+	@echo "    make basic_multi_1        - 基本多重继承"
+	@echo "    make basic_multi_2        - 菱形继承问题"
+	@echo "    make basic_multi_3        - 虚继承解决方案"
+	@echo "    make basic_multi_4        - 混入（Mixin）模式"
+	@echo ""
+	@echo "1.5 运算符重载与特殊成员函数:"
+	@echo "    make basic_operator_1     - 算术运算符重载"
+	@echo "    make basic_operator_2     - 流运算符重载"
+	@echo "    make basic_operator_3     - 下标和函数调用运算符"
+	@echo "    make basic_special_1      - 拷贝构造和拷贝赋值"
+	@echo "    make basic_special_2      - 三法则和五法则"
+	@echo ""
+	@echo "共 19 个示例"
+	@echo ""
+
+.PHONY: basic_all_build basic_help $(BASIC_TARGETS)

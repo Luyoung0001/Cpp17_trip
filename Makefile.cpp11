@@ -1,0 +1,86 @@
+# Makefile.cpp11 - C++11 特性示例的编译规则
+# C++17 学习之旅 - 第二章：C++11 现代 C++ 的开端
+
+# ========== 2.1 自动类型推导 ==========
+
+cpp11_auto_1: examples/cpp11/auto_1.cpp
+	@echo "=== 编译 cpp11_auto_1: auto 关键字基础 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 2.4 右值引用与移动语义 ⭐ ==========
+
+cpp11_move_1: examples/cpp11/move_1.cpp
+	@echo "=== 编译 cpp11_move_1: 左值和右值的区别 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp11_move_2: examples/cpp11/move_2.cpp
+	@echo "=== 编译 cpp11_move_2: 右值引用和 std::move ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 2.6 Lambda 表达式 ⭐ ==========
+
+cpp11_lambda_1: examples/cpp11/lambda_1.cpp
+	@echo "=== 编译 cpp11_lambda_1: Lambda 表达式基础 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 2.7 智能指针 ⭐ ==========
+
+cpp11_smart_ptr_1: examples/cpp11/smart_ptr_1.cpp
+	@echo "=== 编译 cpp11_smart_ptr_1: unique_ptr 独占所有权 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+cpp11_smart_ptr_2: examples/cpp11/smart_ptr_2.cpp
+	@echo "=== 编译 cpp11_smart_ptr_2: shared_ptr 共享所有权 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 2.14 线程支持库 ⭐ ==========
+
+cpp11_thread_1: examples/cpp11/thread_1.cpp
+	@echo "=== 编译 cpp11_thread_1: 线程基础 ==="
+	$(CXX) $(CXXFLAGS) $< -o $(BUILD_DIR)/$@ -pthread
+	@echo "=== 运行 ===" && $(BUILD_DIR)/$@
+
+# ========== 章节目标 ==========
+
+CPP11_TARGETS := cpp11_auto_1 \
+                 cpp11_move_1 cpp11_move_2 \
+                 cpp11_lambda_1 \
+                 cpp11_smart_ptr_1 cpp11_smart_ptr_2 \
+                 cpp11_thread_1
+
+cpp11_all_build: $(CPP11_TARGETS)
+
+cpp11_help:
+	@echo "=========================================="
+	@echo "  第二章：C++11 - 现代 C++ 的开端"
+	@echo "=========================================="
+	@echo ""
+	@echo "2.1 自动类型推导:"
+	@echo "    make cpp11_auto_1           - auto 关键字基础 ⭐⭐⭐"
+	@echo ""
+	@echo "2.4 右值引用与移动语义 ⭐⭐⭐⭐⭐ (最重要):"
+	@echo "    make cpp11_move_1           - 左值和右值的区别"
+	@echo "    make cpp11_move_2           - 右值引用和 std::move"
+	@echo ""
+	@echo "2.6 Lambda 表达式 ⭐⭐⭐⭐⭐:"
+	@echo "    make cpp11_lambda_1         - Lambda 表达式基础"
+	@echo ""
+	@echo "2.7 智能指针 ⭐⭐⭐⭐⭐:"
+	@echo "    make cpp11_smart_ptr_1      - unique_ptr 独占所有权"
+	@echo "    make cpp11_smart_ptr_2      - shared_ptr 共享所有权"
+	@echo ""
+	@echo "2.14 线程支持库 ⭐⭐⭐⭐:"
+	@echo "    make cpp11_thread_1         - 线程基础"
+	@echo ""
+	@echo "共 7 个核心示例（更多示例待扩展）"
+	@echo ""
+	@echo "⭐ 标记表示重要程度（越多越重要）"
+	@echo ""
+
+.PHONY: cpp11_all_build cpp11_help $(CPP11_TARGETS)
